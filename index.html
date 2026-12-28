@@ -3057,6 +3057,237 @@ html body #home .dashboard-head-row>.head h1{color:#142746!important;font-weight
 html body #home .dashboard-head-row>.head p{color:#526783!important;font-weight:800!important;}
 @media(max-width:760px){#home{padding:16px 12px 24px!important;min-height:calc(100vh - 64px)!important;}}
 </style>
+
+<style id="dashboard-mobile-header-balance-fix-20261228">
+/* スマホ上部のタイトルと操作ボタンを縦並びにして、横幅の圧迫を解消 */
+@media (max-width: 760px) {
+  html body #home .dashboard-head-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body #home .dashboard-head-row > .head {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 104px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  html body #home .dashboard-head-row > .head h1 {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: keep-all !important;
+    font-size: clamp(19px, 5.2vw, 25px) !important;
+    line-height: 1.4 !important;
+  }
+  html body #home .dashboard-head-row > .head p {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body #home .dashboard-head-row > .dashboard-action-stack {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+  }
+  html body #home .dashboard-head-row > .dashboard-action-stack > button {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+    padding: 11px 14px !important;
+    font-size: 13px !important;
+  }
+}
+</style>
+
+
+<style id="futuristic-ambient-effects">
+/* FUTURISTIC AMBIENT LAYER — visual-only enhancement */
+:root{
+  --ambient-blue:rgba(91,151,255,.15);
+  --ambient-violet:rgba(158,112,255,.11);
+  --ambient-pink:rgba(232,91,143,.075);
+}
+html{background:#f3f5fa}
+body{
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(105,151,255,.10),transparent 34%),
+    radial-gradient(ellipse at 92% 22%,rgba(171,126,255,.09),transparent 32%),
+    linear-gradient(145deg,#f7f8fc 0%,#f1f4fa 52%,#f8f5fa 100%);
+  background-attachment:fixed;
+  isolation:isolate;
+}
+body::before{
+  content:"";position:fixed;inset:-24%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 22% 28%,var(--ambient-blue),transparent 28%),
+    radial-gradient(ellipse at 76% 34%,var(--ambient-violet),transparent 27%),
+    radial-gradient(ellipse at 55% 82%,var(--ambient-pink),transparent 30%);
+  filter:blur(34px);opacity:.82;
+  transform:translate3d(0,0,0);
+  animation:ambientDrift 34s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.20;
+  background-image:linear-gradient(rgba(72,105,160,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(72,105,160,.035) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 78%);
+}
+@keyframes ambientDrift{
+  0%{transform:translate3d(-2.2%,1.2%,0) scale(.98)}
+  50%{transform:translate3d(1.4%,-1.5%,0) scale(1.025)}
+  100%{transform:translate3d(2.1%,1.8%,0) scale(1)}
+}
+.top{
+  background:linear-gradient(105deg,#101a39 0%,#17264d 58%,#20264c 100%);
+  box-shadow:0 5px 24px rgba(22,38,78,.20),inset 0 -1px rgba(151,183,255,.18);
+  position:relative;overflow:hidden;
+}
+.top::after{
+  content:"";position:absolute;left:-35%;top:0;width:28%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(173,203,255,.12),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+  animation:topLightSweep 18s ease-in-out infinite;
+}
+@keyframes topLightSweep{
+  0%,48%{left:-35%;opacity:0}
+  55%{opacity:1}
+  78%,100%{left:120%;opacity:0}
+}
+#home.page.active{animation:pageSoftIn .55s ease both}
+@keyframes pageSoftIn{
+  from{opacity:.72;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#home .notice-card,
+#home .dashboard-info-card,
+#home .dashboard-kpi-card,
+#home .dashboard-chart-card{
+  position:relative;
+  box-shadow:0 9px 28px rgba(31,48,87,.065),0 1px 2px rgba(31,48,87,.045);
+  transition:box-shadow .45s ease,transform .45s ease,border-color .45s ease;
+}
+#home .dashboard-info-card::after,
+#home .dashboard-kpi-card::after,
+#home .dashboard-chart-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  border:1px solid rgba(111,151,224,.10);
+  opacity:.65;animation:cardBreath 9s ease-in-out infinite;
+}
+#home .dashboard-kpi-card::after{animation-delay:-3s}
+@keyframes cardBreath{
+  0%,100%{opacity:.35;box-shadow:inset 0 0 0 rgba(109,157,255,0)}
+  50%{opacity:.8;box-shadow:inset 0 0 18px rgba(109,157,255,.055)}
+}
+#home .menu button{
+  position:relative;overflow:hidden;
+  box-shadow:0 7px 20px rgba(31,48,87,.055);
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease,border-color .35s ease;
+}
+#home .menu button::before{
+  content:"";position:absolute;top:0;left:-120%;width:75%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(113,157,255,.10),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+  transition:left .8s ease;
+}
+#home .menu button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 30px rgba(36,62,112,.12),0 0 0 1px rgba(111,151,224,.12);
+}
+#home .menu button:hover::before{left:145%}
+#home .dashboard-action-stack button,
+#home .dashboard-export-btn{
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+#home .dashboard-action-stack button:hover,
+#home .dashboard-export-btn:hover{
+  transform:translateY(-1px);filter:brightness(1.035);
+  box-shadow:0 7px 18px rgba(36,62,112,.12);
+}
+@media(hover:hover) and (pointer:fine){
+  #home .dashboard-info-card:hover,
+  #home .dashboard-kpi-card:hover,
+  #home .dashboard-chart-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 34px rgba(31,48,87,.10),0 0 22px rgba(110,151,255,.07);
+  }
+}
+@media(max-width:700px){
+  body::before{inset:-12%;filter:blur(24px);opacity:.68;animation-duration:42s}
+  body::after{background-size:34px 34px;opacity:.14}
+  #home .menu button:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,.top::after,#home.page.active,
+  #home .dashboard-info-card::after,#home .dashboard-kpi-card::after,
+  #home .dashboard-chart-card::after{animation:none!important}
+  #home .menu button,#home .dashboard-info-card,
+  #home .dashboard-kpi-card,#home .dashboard-chart-card{transition:none!important}
+}
+</style>
+
+
+<style id="dashboard-production-navy-blue-final">
+/* 生産管理ボタンのみ：ダッシュボードの濃紺に溶け込ませ、Overview系ブルーを繊細に効かせる */
+#home .menu > button[onclick="openProduction()"]{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:rgba(8,20,43,.16)!important;
+  border:1px solid rgba(91,157,235,.38)!important;
+  border-radius:12px!important;
+  color:#eaf3ff!important;
+  box-shadow:inset 0 1px 0 rgba(194,220,255,.055),0 5px 15px rgba(2,10,26,.10)!important;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+#home .menu > button[onclick="openProduction()"]::before{
+  content:""!important;position:absolute!important;left:0!important;top:9px!important;bottom:9px!important;
+  width:3px!important;border-radius:0 3px 3px 0!important;
+  background:linear-gradient(180deg,#83c4ff 0%,#438fe0 100%)!important;
+  box-shadow:0 0 8px rgba(76,153,235,.16)!important;
+  opacity:.95!important;
+}
+#home .menu > button[onclick="openProduction()"]::after{
+  content:none!important;display:none!important;
+}
+#home .menu > button[onclick="openProduction()"] .title,
+#home .menu > button[onclick="openProduction()"] .menu-en{
+  color:#edf5ff!important;-webkit-text-fill-color:#edf5ff!important;
+  text-shadow:none!important;opacity:1!important;position:relative!important;z-index:1!important;
+}
+#home .menu > button[onclick="openProduction()"] .menu-pictogram{
+  color:#8fc5ff!important;-webkit-text-fill-color:#8fc5ff!important;
+  background:rgba(75,145,220,.075)!important;
+  border:1px solid rgba(112,176,241,.20)!important;
+  box-shadow:none!important;
+}
+#home .menu > button[onclick="openProduction()"] .arrow{
+  color:#8bbfff!important;-webkit-text-fill-color:#8bbfff!important;
+}
+#home .menu > button[onclick="openProduction()"]:hover{
+  opacity:1!important;filter:none!important;transform:translateX(3px)!important;
+  background:rgba(65,126,193,.075)!important;
+  border-color:rgba(112,180,247,.62)!important;
+  box-shadow:inset 0 1px 0 rgba(205,229,255,.08),0 7px 18px rgba(2,10,26,.15),0 0 0 1px rgba(83,153,225,.08)!important;
+}
+</style>
 </head>
 <body class="is-home">
 <header class="top"><div class="brand">MANUFACTURING MANAGEMENT</div><small>VER. 6.0</small></header>
@@ -3091,6 +3322,7 @@ html body #home .dashboard-head-row>.head p{color:#526783!important;font-weight:
     </div>
     <button class="notice-add-btn" onclick="openNoticeManager()">＋ 連絡事項を登録</button>
   </div>
+  <small id="informationRecordSyncStatus" role="status" aria-live="polite" style="display:block;padding:0 14px 5px;font-size:11px;color:#526070">INFORMATION同期：準備中</small>
   <div id="noticeTicker" class="notice-ticker" aria-label="連絡事項">
     <div id="noticeTickerTrack" class="notice-ticker-track"><span class="notice-empty">現在、連絡事項はありません。</span></div>
   </div>
@@ -3120,7 +3352,7 @@ html body #home .dashboard-head-row>.head p{color:#526783!important;font-weight:
     </div>
 
     <div class="menu">
-      <button onclick="openProduction()"><span class="menu-pictogram" aria-hidden="true">▥</span><span class="title" style="color:#263b70!important;-webkit-text-fill-color:#263b70!important;text-shadow:none!important;opacity:1!important">生産管理</span><span class="menu-en" style="color:#263b70!important;-webkit-text-fill-color:#263b70!important;text-shadow:none!important;opacity:1!important">PRODUCTION MANAGEMENT</span><span class="arrow">›</span><div class="desc">1部RMM・2部RMM・2部OMMの日別実績と、RMM・OMM・全体の進捗を管理します。</div></button>
+      <button onclick="openProduction()"><span class="menu-pictogram" aria-hidden="true">▥</span><span class="title">生産管理</span><span class="menu-en">PRODUCTION MANAGEMENT</span><span class="arrow">›</span><div class="desc">1部RMM・2部RMM・2部OMMの日別実績と、RMM・OMM・全体の進捗を管理します。</div></button>
       <button onclick="openDefect()"><span class="menu-pictogram" aria-hidden="true">◇</span><span class="title" style="color:#8f2440!important;-webkit-text-fill-color:#8f2440!important;text-shadow:none!important;opacity:1!important">不適合管理</span><span class="menu-en" style="color:#8f2440!important;-webkit-text-fill-color:#8f2440!important;text-shadow:none!important;opacity:1!important">QUALITY MANAGEMENT</span><span class="arrow">›</span><div class="desc">不適合内容・発生工程・発生者を記録し、部門別の不適合状況を確認します。</div></button>
       <button onclick="openPersonnel()"><span class="menu-pictogram" aria-hidden="true">♙</span><span class="title" style="color:#155b40!important;-webkit-text-fill-color:#155b40!important;text-shadow:none!important;opacity:1!important">人員管理</span><span class="menu-en" style="color:#155b40!important;-webkit-text-fill-color:#155b40!important;text-shadow:none!important;opacity:1!important">PERSONNEL MANAGEMENT</span><span class="arrow">›</span><div class="desc">作業ごとの投入人数を15分刻みで入力し、投入人時を自動計算します。</div></button>
       <button onclick="openManhourPage()"><span class="menu-pictogram" aria-hidden="true">◷</span><span class="title" style="color:#805100!important;-webkit-text-fill-color:#805100!important;text-shadow:none!important;opacity:1!important">工数管理</span><span class="menu-en" style="color:#805100!important;-webkit-text-fill-color:#805100!important;text-shadow:none!important;opacity:1!important">MAN-HOURS MANAGEMENT</span><span class="arrow">›</span><div class="desc">これまでの勤務時間・直接時間・間接時間の管理です。</div></button>
@@ -4145,6 +4377,35 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`;
   const w=window.open('','_blank');if(!w)throw new Error('PDF出力画面が開けませんでした。ブラウザのポップアップブロックを解除してください。');w.document.open();w.document.write(applyProductionPdfTheme(html));w.document.close();
  }catch(e){alert(e.message||'メイン生産のPDF出力に失敗しました。');}
@@ -5076,6 +5337,35 @@ function exportDefectAnalysisPdf(){
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`;
     const w=window.open('','_blank');if(!w)throw new Error('PDF出力画面が開けませんでした。ブラウザのポップアップブロックを解除してください。');w.document.open();w.document.write(html);w.document.close();
   }catch(e){alert(e.message||'不適合分析のPDF出力に失敗しました。')}
@@ -5336,6 +5626,35 @@ function exportProductionAnalysisPdf(){
   #home .dashboard-left-column .clock-card .dash-clock{
     font-size:clamp(20px,5.5vw,27px)!important;
   }
+}
+</style>
+
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
 }
 </style>
 
@@ -5672,6 +5991,35 @@ function exportDefectMonthlyPdf(){
   #home .dashboard-left-column .clock-card .dash-clock{
     font-size:clamp(20px,5.5vw,27px)!important;
   }
+}
+</style>
+
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
 }
 </style>
 
@@ -6158,15 +6506,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 const START={"1部":480,"2部":1020},END={"1部":1020,"2部":1440},STEP=15;
 let dept="1部", date=new Date().toISOString().slice(0,10);
 const PM_TASKS_KEY="pm_tasks_by_dept_v3";
-  const PM_DEFAULT_TASKS=["プレス","トリミング","パイルカット"];
+  // 2026-12-25バックアップと2026-12-03全体バックアップで確認できた部署別の正規作業順。
+  const PM_DEFAULT_TASKS={"1部":["プレス","トリミング","パイルカット","ラバーカット【D棟】","生ゴム裁断【D棟】"],"2部":["プレス（OMM)【D棟】","セッティング【D棟】","プレス２号機（RMM)【D棟】","プレス３号機（RMM)【D棟】","ラバーカット【D棟】","生ゴム裁断【D棟】","パイルカット【D棟】","CAM裁断【青葉棟】","プレス","トリミング","パイルカット"]};
   let tasksByDept=JSON.parse(localStorage.getItem(PM_TASKS_KEY)||"null");
-  if(!tasksByDept || typeof tasksByDept!=="object"){
-    const legacy=JSON.parse(localStorage.getItem("pm_tasks_v2")||"null");
-    const base=Array.isArray(legacy)&&legacy.length?legacy:PM_DEFAULT_TASKS;
-    tasksByDept={"1部":base.slice(),"2部":base.slice()};
-    localStorage.setItem(PM_TASKS_KEY,JSON.stringify(tasksByDept));
-  }
-  let tasks=(tasksByDept[dept]||PM_DEFAULT_TASKS).slice();
+  if(!tasksByDept || typeof tasksByDept!=="object") tasksByDept=JSON.parse(JSON.stringify(PM_DEFAULT_TASKS));
+  ["1部","2部"].forEach(d=>{if(!Array.isArray(tasksByDept[d])) tasksByDept[d]=PM_DEFAULT_TASKS[d].slice();});
+  let tasks=(tasksByDept[dept]||PM_DEFAULT_TASKS[dept]).slice();
 let store=JSON.parse(localStorage.getItem("pm_data_v2")||"{}");
 function key(){return date+"|"+dept}
 function times(){let a=[];for(let m=START[dept];m<END[dept];m+=STEP)a.push(m);return a}
@@ -6182,7 +6527,7 @@ function pmMonthStats(ym){
     const dep=parts[1], d=store[k]||{}, sd=sales[k]||{};
     // 月間集計では「現在選択中の部署のtasks」ではなく、
     // 保存データ側の部署ごとの作業一覧を使う。
-    const depTasks=(tasksByDept[dep]||PM_DEFAULT_TASKS).slice();
+    const depTasks=(tasksByDept[dep]||PM_DEFAULT_TASKS[dep]).slice();
     depTasks.forEach((task,r)=>{
       let people=0;
       Object.keys(d).forEach(id=>{
@@ -6276,7 +6621,7 @@ function pmDailyExportRows(ym){
     const parts=k.split('|');
     if(parts.length!==2 || !parts[0].startsWith(ym+'-')) return;
     const day=parts[0], dep=parts[1], values=store[k]||{}, daySales=salesStore[k]||{};
-    const depTasks=(tasksByDept[dep]||PM_DEFAULT_TASKS).slice();
+    const depTasks=(tasksByDept[dep]||PM_DEFAULT_TASKS[dep]).slice();
     const dayRows=[];
     depTasks.forEach((task,r)=>{
       let people=0;
@@ -6468,6 +6813,35 @@ function pmExportMonthlyPdf(ym,rs){
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`);
   w.document.close();
 }
@@ -6481,11 +6855,9 @@ function pmRestoreFile(file){
   r.onload=()=>{try{
     const p=JSON.parse(r.result);
     if(!p || p.version!=="pm-personnel-v5" || !p.personnel || !p.tasks) throw new Error("形式が違います");
-    if(!confirm("バックアップの人員管理データで現在の人員管理データを置き換えます。よろしいですか？")) return;
-    const beforePersonnel=JSON.parse(JSON.stringify(store||{}));
-    tasks=p.tasks;store=p.personnel;localStorage.setItem("pm_tasks_v2",JSON.stringify(tasks));localStorage.setItem("pm_data_v2",JSON.stringify(store));
-    if(typeof window.syncPersonnelRecordsDiff==="function")window.syncPersonnelRecordsDiff(beforePersonnel,store);
-    localStorage.setItem("pm_sales_v2",JSON.stringify(p.sales||{}));if(typeof notifyPersonnelHoursChanged==="function")notifyPersonnelHoursChanged();render();alert("復元しました");
+    if(!confirm("バックアップに含まれる日付の人員データを復元します。バックアップにない日付（12/25以降など）のデータは保持します。作業項目は1部5項目・2部11項目の正規順に戻します。よろしいですか？")) return;
+    window.applyPersonnelRestoreSnapshot(p);
+    render();alert("人員管理データを統合復元しました。");
   }catch(e){alert("バックアップを読み込めませんでした。正しいバックアップファイルを選択してください。")}};
   r.readAsText(file);
 }
@@ -6501,7 +6873,7 @@ function render(){
  document.getElementById("pmDate").onchange=e=>{date=e.target.value;render()};
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
   dept=b.dataset.d;
-  tasks=(tasksByDept[dept]||PM_DEFAULT_TASKS).slice();
+  tasks=(tasksByDept[dept]||PM_DEFAULT_TASKS[dept]).slice();
   render();
 });
  document.getElementById("pmSave").onclick=save;
@@ -6737,7 +7109,33 @@ function save(){
 function clearDay(){if(confirm("この部署・日付の入力をクリアしますか？")){const beforePersonnel=JSON.parse(JSON.stringify(store||{}));delete store[key()];let sv=JSON.parse(localStorage.getItem("pm_sales_v2")||"{}");delete sv[key()];localStorage.setItem("pm_data_v2",JSON.stringify(store));if(typeof window.syncPersonnelRecordsDiff==="function")window.syncPersonnelRecordsDiff(beforePersonnel,store);localStorage.setItem("pm_sales_v2",JSON.stringify(sv));render()}}
 function addTask(){let x=document.getElementById("pmNew").value.trim();if(!x||tasks.includes(x))return;tasks.push(x);tasksByDept[dept]=tasks.slice();localStorage.setItem(PM_TASKS_KEY,JSON.stringify(tasksByDept));if(typeof notifyPersonnelHoursChanged==="function")notifyPersonnelHoursChanged();document.getElementById("pmNew").value="";render()}
 function taskList(){let e=document.getElementById("pmTasks");e.innerHTML=tasks.map((x,i)=>'<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input value="'+esc(x)+'" style="flex:1" data-ren="'+i+'"><button class="danger" data-del="'+i+'">削除</button></div>').join("");e.querySelectorAll("[data-ren]").forEach(x=>x.onchange=()=>{let v=x.value.trim();if(v){tasks[+x.dataset.ren]=v;tasksByDept[dept]=tasks.slice();localStorage.setItem(PM_TASKS_KEY,JSON.stringify(tasksByDept));if(typeof notifyPersonnelHoursChanged==="function")notifyPersonnelHoursChanged();render()}});e.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{tasks.splice(+x.dataset.del,1);tasksByDept[dept]=tasks.slice();localStorage.setItem(PM_TASKS_KEY,JSON.stringify(tasksByDept));if(typeof notifyPersonnelHoursChanged==="function")notifyPersonnelHoursChanged();render()})}
-window.applyPersonnelCloudData=function(next){
+window.applyPersonnelTaskLists=function(next){
+   if(next&&typeof next==="object"){
+     tasksByDept={"1部":Array.isArray(next["1部"])?next["1部"].slice():PM_DEFAULT_TASKS["1部"].slice(),
+                  "2部":Array.isArray(next["2部"])?next["2部"].slice():PM_DEFAULT_TASKS["2部"].slice()};
+     tasks=tasksByDept[dept].slice();
+   }
+ };
+ window.applyPersonnelRestoreSnapshot=function(p){
+   if(!p||p.version!=="pm-personnel-v5"||!p.personnel||!p.tasks)throw new Error("人員管理バックアップの形式が違います。");
+   const beforePersonnel=JSON.parse(JSON.stringify(store||{}));
+   const mergedPersonnel={...(store||{})};
+   // バックアップに含まれる日付はバックアップ値を正として復元。
+   // バックアップに存在しない日付（12/25以降など）は現在値を保持。
+   Object.entries(p.personnel).forEach(([id,value])=>{mergedPersonnel[id]=value;});
+   store=mergedPersonnel;
+   const currentSales=JSON.parse(localStorage.getItem("pm_sales_v2")||"{}");
+   const mergedSales={...currentSales,...(p.sales||{})};
+   tasksByDept={"1部":p.tasks.slice(),"2部":PM_DEFAULT_TASKS["2部"].slice()};
+   tasks=tasksByDept[dept].slice();
+   localStorage.setItem(PM_TASKS_KEY,JSON.stringify(tasksByDept));
+   localStorage.setItem("pm_data_v2",JSON.stringify(store));
+   localStorage.setItem("pm_sales_v2",JSON.stringify(mergedSales));
+   if(typeof window.syncPersonnelRecordsDiff==="function")window.syncPersonnelRecordsDiff(beforePersonnel,store);
+   if(typeof notifyPersonnelHoursChanged==="function")notifyPersonnelHoursChanged();
+   return {restoredRecords:Object.keys(p.personnel).length,departments:tasksByDept};
+ };
+ window.applyPersonnelCloudData=function(next){
    store=next&&typeof next==="object"&&!Array.isArray(next)?next:{};
    const active=document.activeElement;
    if(document.getElementById("personnel")?.classList.contains("active")&&!(active&&active.closest&&active.closest("#personnel")&&active.matches("input,textarea,select")))render();
@@ -7137,7 +7535,7 @@ document.addEventListener('DOMContentLoaded',loadRatePdfState);
   const cloud=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   const CLOUD_PREFIXES=['seizo-','pm_','production_process_table_v3'];
   let syncing=false;
-  function wanted(k){return k!=='seizo-defects-v1'&&k!=='pm_data_v2'&&CLOUD_PREFIXES.some(x=>k.startsWith(x));}
+  function wanted(k){return k!=='seizo-defects-v1'&&k!=='pm_data_v2'&&k!=='seizo-dashboard-notices-v1'&&CLOUD_PREFIXES.some(x=>k.startsWith(x));}
   const writeQueues=new Map();
   function queueVerifiedWrite(k,valueProvider){
     const previous=writeQueues.get(k)||Promise.resolve();
@@ -7528,6 +7926,152 @@ document.addEventListener('DOMContentLoaded',loadRatePdfState);
     }
   }
 
+  // INFORMATION専用：人員管理・不適合管理と同じレコード単位のクラウド同期。
+  const INFORMATION_TABLE='information_records';
+  const INFORMATION_KEY='seizo-dashboard-notices-v1';
+  const informationPending=new Set();
+  const informationPendingDeletes=new Set();
+  const informationQueues=new Map();
+  let informationSyncReady=false;
+  let informationRefreshBusy=false;
+  function informationStatus(message,isError=false){
+    const el=document.getElementById('informationRecordSyncStatus');
+    if(el){el.textContent='INFORMATION同期：'+message;el.style.color=isError?'#b42318':'#526070';}
+  }
+  function readLocalInformation(){
+    try{const a=JSON.parse(localStorage.getItem(INFORMATION_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id!=null):[];}catch(e){return [];}
+  }
+  function writeLocalInformation(a){
+    const clean=Array.isArray(a)?a.filter(x=>x&&x.id!=null):[];
+    localStorage.setItem(INFORMATION_KEY,JSON.stringify(clean));
+    if(typeof window.renderNotices==='function')window.renderNotices();
+  }
+  function queueInformationTask(id,task){
+    const prev=informationQueues.get(id)||Promise.resolve();
+    const next=prev.catch(()=>{}).then(task);
+    let tracked;tracked=next.finally(()=>{if(informationQueues.get(id)===tracked)informationQueues.delete(id);});
+    informationQueues.set(id,tracked);return tracked;
+  }
+  async function saveInformationRecord(record){
+    const id=String(record.id);
+    return queueInformationTask(id,async()=>{
+      const payload={record_id:id,record_data:record,updated_at:new Date().toISOString(),deleted_at:null};
+      const {error}=await cloud.from(INFORMATION_TABLE).upsert(payload,{onConflict:'record_id'});
+      if(error)throw error;
+      const {data,error:readError}=await cloud.from(INFORMATION_TABLE).select('record_id,record_data,deleted_at').eq('record_id',id).maybeSingle();
+      if(readError)throw readError;
+      if(!data||data.deleted_at||JSON.stringify(data.record_data)!==JSON.stringify(record))throw new Error('クラウド保存内容の照合に失敗しました。');
+      informationPending.delete(id);informationPendingDeletes.delete(id);return true;
+    });
+  }
+  async function softDeleteInformationRecord(id){
+    const key=String(id);
+    return queueInformationTask(key,async()=>{
+      const now=new Date().toISOString();
+      const {error}=await cloud.from(INFORMATION_TABLE).upsert({record_id:key,record_data:{id:Number(key)},updated_at:now,deleted_at:now},{onConflict:'record_id'});
+      if(error)throw error;
+      const {data,error:readError}=await cloud.from(INFORMATION_TABLE).select('record_id,deleted_at').eq('record_id',key).maybeSingle();
+      if(readError)throw readError;
+      if(!data||!data.deleted_at)throw new Error('削除状態をクラウドで確認できませんでした。');
+      informationPending.delete(key);informationPendingDeletes.delete(key);return true;
+    });
+  }
+  async function fetchInformationRows(){
+    const {data,error}=await cloud.from(INFORMATION_TABLE).select('record_id,record_data,updated_at,deleted_at');
+    if(error)throw error;return data||[];
+  }
+  async function syncInformationDiff(before,after){
+    const oldMap=new Map((Array.isArray(before)?before:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+    const newMap=new Map((Array.isArray(after)?after:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+    const jobs=[];
+    for(const [id,item] of newMap){
+      if(JSON.stringify(oldMap.get(id))!==JSON.stringify(item)){
+        informationPending.add(id);
+        jobs.push(saveInformationRecord(item));
+      }
+    }
+    for(const id of oldMap.keys())if(!newMap.has(id)){
+      informationPending.add(id);informationPendingDeletes.add(id);
+      jobs.push(softDeleteInformationRecord(id));
+    }
+    if(jobs.length){
+      informationStatus('変更をクラウドへ保存しています…');
+      Promise.all(jobs).then(()=>informationStatus('保存完了（'+new Date().toLocaleTimeString('ja-JP')+'）')).catch(error=>{
+        console.error('INFORMATION保存エラー:',error);
+        informationStatus('保存できません。端末内データは保持しています。通信を確認してください。',true);
+      });
+    }
+  }
+  window.queueInformationNoticeSync=syncInformationDiff;
+  async function refreshInformationRecords(){
+    if(!informationSyncReady||informationRefreshBusy)return;
+    informationRefreshBusy=true;
+    try{
+      const rows=await fetchInformationRows();
+      const remote=new Map(rows.map(row=>[String(row.record_id),row]));
+      const local=readLocalInformation();
+      const next=[];
+      for(const [id,row] of remote){
+        if(informationPending.has(id)){
+          const item=local.find(x=>String(x.id)===id);
+          if(item){next.push(item);saveInformationRecord(item).catch(error=>{console.warn('INFORMATION保存再試行エラー:',error);});}
+          else if(informationPendingDeletes.has(id))softDeleteInformationRecord(id).catch(error=>{console.warn('INFORMATION削除再試行エラー:',error);});
+        }else if(!row.deleted_at&&row.record_data&&typeof row.record_data==='object')next.push(row.record_data);
+      }
+      // まだクラウドに存在しない端末内のお知らせは保持し、個別レコードとして保存。
+      for(const item of local){
+        const id=String(item.id);
+        if(remote.has(id))continue;
+        next.push(item);informationPending.add(id);
+        saveInformationRecord(item).catch(error=>{
+          console.error('INFORMATION未送信データの保存エラー:',error);
+          informationStatus('未送信データがあります。端末内データは保持しています。',true);
+        });
+      }
+      // クラウドにまだ行が作られていない削除要求も、通信復旧後に再送する。
+      for(const id of informationPendingDeletes)if(!remote.has(id))softDeleteInformationRecord(id).catch(error=>console.warn('INFORMATION削除再送エラー:',error));
+      next.sort((a,b)=>Number(b.id)-Number(a.id));
+      if(JSON.stringify(local)!==JSON.stringify(next))writeLocalInformation(next);
+      informationStatus('接続中・同期済み（'+next.length+'件）');
+      return next;
+    }finally{informationRefreshBusy=false;}
+  }
+  async function initInformationRecordSync(){
+    informationStatus('クラウドへ接続しています…');
+    try{
+      const local=readLocalInformation();
+      const rows=await fetchInformationRows();
+      if(rows.length===0){
+        // 初回のみ旧app_stateのお知らせとこの端末のローカル分を統合して移行。
+        const {data:legacy,error}=await cloud.from('app_state').select('storage_value').eq('storage_key',INFORMATION_KEY).maybeSingle();
+        if(error)throw error;
+        let legacyItems=[];try{const parsed=JSON.parse(legacy?.storage_value||'[]');if(Array.isArray(parsed))legacyItems=parsed;}catch(e){}
+        const merged=new Map();
+        for(const item of legacyItems)if(item&&item.id!=null)merged.set(String(item.id),item);
+        for(const item of local)if(item&&item.id!=null&&!merged.has(String(item.id)))merged.set(String(item.id),item);
+        const seed=[...merged.values()].map(item=>({record_id:String(item.id),record_data:item,updated_at:new Date().toISOString(),deleted_at:null}));
+        for(let i=0;i<seed.length;i+=100){const {error:writeError}=await cloud.from(INFORMATION_TABLE).upsert(seed.slice(i,i+100),{onConflict:'record_id'});if(writeError)throw writeError;}
+      }else{
+        // 既存クラウドレコードを優先し、クラウドにないローカルIDだけを補完。
+        const known=new Set(rows.map(row=>String(row.record_id)));
+        const missing=local.filter(item=>!known.has(String(item.id))).map(item=>({record_id:String(item.id),record_data:item,updated_at:new Date().toISOString(),deleted_at:null}));
+        for(let i=0;i<missing.length;i+=100){const {error}=await cloud.from(INFORMATION_TABLE).upsert(missing.slice(i,i+100),{onConflict:'record_id'});if(error)throw error;}
+      }
+      informationSyncReady=true;
+      await refreshInformationRecords();
+      setInterval(()=>refreshInformationRecords().catch(error=>{
+        console.warn('INFORMATION同期確認エラー:',error);
+        informationStatus('通信確認中。端末内データは保持されています。',true);
+      }),10000);
+      window.addEventListener('focus',()=>refreshInformationRecords().catch(error=>console.warn('INFORMATION同期確認エラー:',error)));
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshInformationRecords().catch(error=>console.warn('INFORMATION同期確認エラー:',error));});
+    }catch(error){
+      console.error('INFORMATIONレコード同期の初期化に失敗:',error);
+      informationSyncReady=false;
+      informationStatus('接続できません。端末内データは保持されています。',true);
+    }
+  }
+
   async function boot(){
     const before={};
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&wanted(k))before[k]=localStorage.getItem(k);}
@@ -7539,6 +8083,19 @@ document.addEventListener('DOMContentLoaded',loadRatePdfState);
     catch(e){console.warn('Cloud boot aborted: cloud data could not be loaded; local data was not uploaded.',e);return;}
     await initDefectRecordSync();
     await initPersonnelRecordSync();
+    await initInformationRecordSync();
+    // 2026-12-25の人員管理バックアップを一度だけ統合復元する。
+    // 12/24までのバックアップ日付はバックアップを正とし、12/25以降の既存データは保持。
+    const PERSONNEL_RESTORE_1225={"version":"pm-personnel-v5","exportedAt":"2026-12-25T05:00:20.751Z","tasks":["プレス","トリミング","パイルカット","ラバーカット【D棟】","生ゴム裁断【D棟】"],"personnel":{"2026-08-31|1部":{"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":6,"0_17":6,"0_18":6,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":6,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":5,"0_35":5},"2026-08-31|2部":{},"2026-09-01|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5},"2026-09-01|2部":{},"2026-10-15|2部":{},"2026-10-16|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":1,"1_30":6,"1_31":6,"1_32":6,"1_33":6,"1_34":6,"1_35":6,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1},"2026-10-15|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":1,"1_30":6,"1_31":6,"1_32":6,"1_33":6,"1_34":6,"1_35":6,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1},"2026-10-11|2部":{},"2026-10-10|2部":{},"2026-10-22|2部":{},"2026-10-26|1部":{},"2026-10-01|1部":{"0_4":5,"0_5":5,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":4,"0_17":4,"0_18":4,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":5,"1_3":5,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3},"2026-10-02|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":2,"1_3":2,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_29":1,"1_30":3,"1_31":3,"1_32":2,"1_33":2,"1_34":2,"1_35":2,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1},"2026-10-05|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":4,"1_3":4,"1_4":5,"1_5":5,"1_6":5,"1_7":6,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_19":1,"1_20":1,"1_21":2,"1_22":6,"1_23":6,"1_24":6,"1_25":6,"1_26":6,"1_27":6,"1_28":1,"1_29":2,"1_30":5,"1_31":5,"1_32":5,"1_33":5,"1_34":5,"1_35":5,"2_2":1,"2_3":1,"2_29":1,"2_30":1,"2_31":1},"2026-10-06|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":5,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_19":1,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":2,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-10-07|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":5,"1_7":5,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_16":1,"1_17":1,"1_18":1,"1_22":4,"1_23":4,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_29":2,"1_30":3,"1_31":3,"1_32":2,"1_33":2,"1_34":2,"1_35":2,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1},"2026-10-08|1部":{"0_2":5,"0_3":5,"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_4":2,"1_5":2,"1_6":2,"1_7":2,"1_8":2,"1_9":2,"1_10":2,"1_11":2,"1_12":2,"1_13":2,"1_14":2,"1_15":2,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1},"2026-10-09|1部":{"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_16":4,"0_17":4,"0_18":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_28":4,"0_29":4,"0_30":4,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":5,"1_3":5,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_21":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_29":2,"1_30":4,"1_31":3,"1_32":3,"1_33":3,"1_34":4,"1_35":4,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_26":1,"2_27":1},"2026-10-13|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":5,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":1,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_2":1,"2_3":1,"2_29":1,"2_30":1,"2_31":1},"2026-10-14|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":5,"1_3":5,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_19":1,"1_20":1,"1_21":2,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_29":3,"1_30":4,"1_31":4,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_2":1,"2_3":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1},"2026-10-30|2部":{},"2026-11-02|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":1,"1_30":6,"1_31":6,"1_32":6,"1_33":6,"1_34":6,"1_35":6,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1},"2026-11-02|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":4,"7_9":4,"7_10":4,"7_11":4,"7_12":2,"7_13":2,"7_14":4,"7_15":4,"7_16":4,"7_17":4,"7_18":4,"7_19":4,"7_20":4,"7_21":4,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_23":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_10":1,"10_11":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-04|2部":{"0_7":9,"0_8":9,"0_9":9,"0_10":9,"0_11":9,"0_12":9,"0_13":9,"0_14":9,"0_15":9,"0_16":9,"0_17":9,"0_18":9,"0_19":9,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":4,"1_7":0,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":0,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":3,"7_15":3,"7_16":3,"7_17":3,"7_18":3,"7_19":3,"7_20":3,"7_21":3,"7_22":3,"7_23":3,"7_24":3,"7_25":3,"7_26":3,"7_27":3,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_21":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":1,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":2,"10_21":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-11-04|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":5,"1_3":5,"1_4":4,"1_5":4,"1_6":5,"1_7":6,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_19":1,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":2,"1_29":2,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_2":1,"2_3":1,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-11-05|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-11-05|2部":{"0_7":9,"0_8":9,"0_9":9,"0_10":9,"0_11":9,"0_12":9,"0_13":9,"0_14":9,"0_15":9,"0_16":9,"0_17":9,"0_18":9,"0_19":9,"0_20":9,"0_21":9,"0_22":9,"0_23":9,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":4,"1_7":0,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":0,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_17":2,"3_18":2,"3_19":2,"3_20":2,"3_21":2,"3_22":2,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":4,"7_5":4,"7_6":4,"7_7":4,"7_8":4,"7_9":4,"7_10":4,"7_11":4,"7_12":4,"7_13":4,"7_14":4,"7_15":4,"7_16":4,"7_17":4,"7_18":4,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_25":1,"9_26":1,"9_27":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-06|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_16":4,"0_17":4,"0_18":4,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":2,"1_5":2,"1_6":2,"1_7":2,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":1,"1_29":2,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_29":1,"2_30":1,"2_31":1},"2026-11-06|2部":{"0_7":9,"0_8":9,"0_9":9,"0_10":9,"0_11":9,"0_12":9,"0_13":9,"0_14":9,"0_15":9,"0_16":9,"0_17":9,"0_18":9,"0_19":9,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":4,"1_7":0,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":0,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_20":2,"3_21":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_12":1,"6_13":1,"6_14":1,"7_4":4,"7_5":4,"7_6":4,"7_7":4,"7_8":4,"7_9":4,"7_10":4,"7_11":4,"7_12":4,"7_13":4,"7_14":4,"7_15":4,"7_16":4,"7_17":4,"7_18":4,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-09|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":6,"1_3":6,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":2,"1_30":5,"1_31":5,"1_32":5,"1_33":5,"1_34":5,"1_35":5,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1},"2026-11-09|2部":{"0_6":8,"0_7":8,"0_8":9,"0_9":9,"0_10":9,"0_11":9,"0_12":8,"0_13":8,"0_14":9,"0_15":9,"0_16":9,"0_17":9,"0_18":9,"0_19":9,"0_20":8,"0_21":8,"0_22":9,"0_23":9,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_7":0,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_7":0,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_12":2,"3_13":2,"3_14":4,"3_15":4,"3_16":4,"3_17":4,"3_18":4,"3_19":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_12":1,"6_13":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":1,"7_25":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_6":1,"9_7":1,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_14":2,"9_15":2,"9_16":1,"9_17":1,"9_18":1,"9_19":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1},"2026-11-10|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":6,"1_3":6,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":2,"1_30":6,"1_31":6,"1_32":6,"1_33":6,"1_34":6,"1_35":6,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1},"2026-11-10|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":5,"1_7":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_14":1,"9_15":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1},"2026-11-11|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_16":3,"1_17":3,"1_18":3,"1_19":1,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":1,"1_29":3,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-11-11|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_21":2,"3_22":2,"3_23":2,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":4,"7_15":4,"7_16":4,"7_17":4,"7_18":4,"7_19":4,"7_20":4,"7_21":4,"7_22":4,"7_23":4,"7_24":4,"7_25":4,"7_26":4,"7_27":4,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":2,"9_5":2,"9_6":2,"9_7":2,"9_8":2,"9_9":2,"9_10":3,"9_11":3,"9_12":1,"9_13":1,"9_14":1,"9_15":1,"9_22":1,"9_23":1,"9_24":2,"9_25":2,"9_26":2,"9_27":2,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-12|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_16":4,"1_17":4,"1_18":4,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1},"2026-11-12|2部":{"0_7":8,"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":4,"1_5":4,"1_6":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_19":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_20":2,"3_21":2,"3_22":2,"3_23":2,"3_24":2,"3_25":2,"3_26":2,"3_27":2,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_12":1,"7_13":1,"7_14":1,"7_15":1,"7_16":1,"7_17":1,"7_18":1,"7_19":1,"7_20":1,"7_21":1,"7_22":1,"8_0":6,"8_1":6,"8_2":6,"8_3":6,"8_4":6,"8_5":6,"8_6":6,"8_7":6,"8_8":6,"8_9":6,"8_10":6,"8_11":6,"8_12":6,"8_13":6,"8_14":6,"8_15":6,"8_16":6,"8_17":6,"8_18":6,"8_19":6,"8_20":6,"8_21":6,"8_22":6,"8_23":6,"8_24":6,"8_25":6,"8_26":6,"8_27":6,"9_23":2,"9_24":1,"9_25":1,"9_26":1,"10_4":1,"10_5":1,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":1,"10_11":1,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":2,"10_21":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-11-13|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":5,"1_5":5,"1_6":5,"1_7":5,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_21":1,"1_22":4,"1_23":4,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_29":2,"1_30":3,"1_31":3,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1},"2026-11-13|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":5,"1_5":5,"1_6":5,"1_7":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_21":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_12":1,"6_13":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_6":1,"9_7":1,"9_8":1,"9_9":1,"9_14":1,"9_15":1,"9_18":1,"9_19":2,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1},"2026-11-16|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":4,"0_30":4,"0_31":4,"0_32":4,"0_33":4,"0_34":4,"0_35":4,"1_2":6,"1_3":6,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":5,"1_15":5,"1_19":1,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":3,"1_25":5,"1_26":5,"1_27":3,"1_29":2,"1_30":6,"1_31":6,"1_32":5,"1_33":5,"1_34":5,"1_35":5,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-11-16|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_20":4,"3_21":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_12":1,"6_13":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"8_0":4,"8_1":4,"8_2":4,"8_3":4,"8_4":4,"8_5":4,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_8":2,"9_9":2,"9_10":1,"9_11":1,"9_12":1,"9_13":1,"9_14":3,"9_15":3,"9_16":4,"9_17":4,"9_18":2,"9_19":2,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_14":1,"10_15":1,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-17|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":6,"1_19":2,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":5,"1_35":5,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-11-17|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_18":2,"3_19":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_12":1,"6_13":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_6":1,"9_7":1,"9_8":1,"9_9":1,"9_12":1,"9_13":1,"9_14":2,"9_15":2,"9_16":2,"9_17":2,"9_18":2,"9_19":2,"9_20":1,"9_21":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":1,"10_27":1},"2026-11-18|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_18":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_28":1,"1_29":1,"1_30":4,"1_31":4,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1},"2026-11-18|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":6,"8_15":6,"8_16":6,"8_17":6,"8_18":6,"8_19":6,"8_20":6,"8_21":6,"8_22":6,"8_23":6,"8_24":6,"8_25":6,"8_26":6,"8_27":6,"9_4":3,"9_5":3,"9_6":3,"9_7":3,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_14":1,"9_15":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":1,"10_27":1},"2026-11-19|1部":{"0_2":6,"0_3":6,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_22":2,"1_23":2,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1},"2026-11-19|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":5,"1_7":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_12":1,"9_13":1,"9_14":1,"9_15":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":2,"10_21":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-11-20|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":2,"1_5":2,"1_6":2,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_21":1,"1_22":2,"1_23":2,"1_24":3,"1_25":2,"1_26":2,"1_27":2,"1_29":1,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1},"2026-11-20|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_14":1,"7_15":1,"7_16":1,"7_17":1,"7_18":1,"7_19":1,"7_20":1,"7_21":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"10_4":1,"10_5":1,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-24|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":2,"1_5":2,"1_6":2,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_21":1,"1_22":2,"1_23":2,"1_24":3,"1_25":2,"1_26":2,"1_27":2,"1_29":1,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"3_4":1,"3_5":1,"3_6":1,"3_7":1,"3_8":1,"3_9":1,"3_10":1,"3_11":1,"3_12":1,"3_13":1,"3_14":1,"3_15":1,"3_19":1,"3_20":1,"3_21":1,"3_22":1,"3_23":1,"3_24":1,"3_25":1,"3_26":1,"3_27":1,"3_29":1,"3_30":1,"3_31":1,"3_32":1,"3_33":1,"3_34":1,"3_35":1},"2026-11-24|2部":{"0_6":8,"0_7":8,"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":3,"3_15":3,"3_16":3,"3_17":3,"3_18":3,"3_19":3,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_14":1,"7_15":1,"7_16":1,"7_17":1,"7_18":1,"7_19":1,"7_20":1,"7_21":1,"8_0":4,"8_1":4,"8_2":4,"8_3":4,"8_4":4,"8_5":4,"8_6":4,"8_7":4,"8_8":4,"8_9":4,"8_10":4,"8_11":4,"8_12":4,"8_13":4,"8_14":4,"8_15":4,"8_16":4,"8_17":4,"8_18":4,"8_19":4,"8_20":4,"8_21":4,"8_22":4,"8_23":4,"8_24":4,"8_25":4,"8_26":4,"8_27":4,"9_4":2,"9_5":2,"9_6":2,"9_7":2,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_12":2,"9_13":1,"9_14":2,"9_15":2,"9_16":1,"9_17":1,"9_18":1,"9_19":1,"9_20":1,"9_21":1,"9_22":2,"9_23":2,"9_24":2,"9_25":2,"9_26":2,"9_27":2,"10_0":1,"10_1":1,"10_2":1,"10_3":2,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":1,"10_13":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-11-25|1部":{"0_2":4,"0_3":4,"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_16":4,"0_17":4,"0_18":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_28":4,"0_29":4,"0_30":4,"0_31":4,"0_32":4,"0_33":4,"0_34":4,"0_35":4,"1_2":1,"1_3":1,"1_4":2,"1_5":2,"1_6":3,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_19":1,"1_20":1,"1_21":2,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_29":2,"1_30":4,"1_31":3,"1_32":2,"1_33":2,"1_34":2,"1_35":2,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":2,"2_29":2,"2_30":2,"2_31":2,"2_32":2,"2_33":2,"2_34":2,"2_35":2},"2026-11-25|2部":{"0_7":8,"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":3,"1_3":3,"1_4":4,"1_5":4,"1_6":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_21":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_12":1,"5_13":1,"5_14":1,"5_15":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":4,"8_1":4,"8_2":4,"8_3":4,"8_4":4,"8_5":4,"8_6":4,"8_7":4,"8_8":4,"8_9":4,"8_10":4,"8_11":6,"8_12":6,"8_13":6,"8_14":6,"8_15":6,"8_16":6,"8_17":6,"8_18":6,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":2,"9_5":2,"9_6":2,"9_7":2,"9_8":1,"9_9":1,"9_10":1,"9_12":1,"9_13":1,"9_14":1,"9_15":1,"9_22":2,"9_23":2,"9_24":2,"9_25":2,"9_26":2,"9_27":2,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_12":1,"10_13":1,"10_14":1,"10_15":1},"2026-11-26|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":4,"0_17":4,"0_18":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_28":4,"0_29":4,"0_30":4,"0_31":4,"0_32":4,"0_33":4,"0_34":4,"0_35":4,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_28":2,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":2,"2_26":2,"2_27":1,"2_29":1,"2_30":1,"2_31":1,"2_32":2,"2_33":2,"2_34":2,"2_35":2},"2026-11-26|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_12":1,"5_13":1,"5_14":1,"5_15":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":6,"8_19":6,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-11-27|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":2,"1_5":2,"1_6":2,"1_7":3,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_16":3,"1_17":3,"1_18":4,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":3,"1_31":3,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"3_4":1,"3_5":1,"3_6":1,"3_7":1,"3_8":1,"3_9":1,"3_10":1,"3_11":1,"3_12":1,"3_13":1,"3_14":1,"3_15":1,"3_19":1,"3_20":1,"3_21":1,"3_22":1,"3_23":1,"3_24":1,"3_25":1,"3_26":1,"3_27":1,"3_29":1,"3_30":1,"3_31":1,"3_32":1,"3_33":1,"3_34":1,"3_35":1},"2026-11-27|2部":{"0_7":8,"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":3,"3_15":3,"3_16":3,"3_17":3,"3_18":3,"3_19":3,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_12":1,"5_13":1,"5_14":1,"5_15":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":1,"7_5":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_6":1,"9_7":1,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_12":1,"9_13":1,"9_14":1,"9_15":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-11-30|1部":{"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_29":4,"0_30":4,"0_31":4,"0_32":4,"0_33":4,"0_34":4,"0_35":4,"1_2":5,"1_3":5,"1_4":4,"1_5":4,"1_6":4,"1_7":5,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_16":4,"1_17":4,"1_18":4,"1_19":1,"1_20":1,"1_21":2,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":5,"1_29":5,"1_30":7,"1_31":7,"1_32":7,"1_33":7,"1_34":7,"1_35":7,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1},"2026-11-30|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"0_20":8,"0_21":8,"0_22":8,"0_23":8,"1_2":2,"1_3":2,"1_4":4,"1_5":4,"1_6":5,"1_7":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"8_0":4,"8_1":4,"8_2":4,"8_3":4,"8_4":4,"8_5":4,"8_6":4,"8_7":4,"8_8":4,"8_9":4,"8_10":4,"8_11":4,"8_12":4,"8_13":4,"8_14":4,"8_15":4,"8_16":4,"8_17":4,"8_18":4,"8_19":4,"8_20":4,"8_21":4,"8_22":4,"8_23":4,"8_24":4,"8_25":4,"8_26":4,"8_27":4,"9_4":2,"9_5":2,"9_6":2,"9_7":2,"9_8":3,"9_9":3,"9_10":2,"9_11":2,"9_12":2,"9_13":2,"9_14":2,"9_15":2,"9_16":1,"9_17":1,"9_18":1,"9_19":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":2,"10_21":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-01|1部":{"0_2":4,"0_3":4,"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_16":4,"0_17":4,"0_18":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_28":4,"0_29":4,"0_30":4,"0_31":4,"0_32":4,"0_33":4,"0_34":4,"0_35":4,"1_2":2,"1_3":2,"1_4":6,"1_5":6,"1_6":6,"1_7":6,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_16":2,"1_17":2,"1_18":2,"1_21":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-01|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"8_0":4,"8_1":4,"8_2":4,"8_3":4,"8_4":4,"8_5":4,"8_6":4,"8_7":4,"8_8":4,"8_9":4,"8_10":4,"8_11":4,"8_12":4,"8_13":4,"8_14":4,"8_15":4,"8_16":4,"8_17":4,"8_18":4,"8_19":4,"8_20":4,"8_21":4,"8_22":4,"8_23":4,"8_24":4,"8_25":4,"8_26":4,"8_27":4,"9_4":2,"9_5":2,"9_6":3,"9_7":3,"9_8":2,"9_9":2,"9_10":2,"9_11":2,"9_12":2,"9_13":2,"9_14":2,"9_15":2,"9_16":1,"9_17":1,"9_18":1,"9_19":1,"9_20":1,"9_21":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":2,"10_11":2,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":2,"10_21":2,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-02|1部":{"0_2":4,"0_3":4,"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":6,"0_17":6,"0_18":6,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":6,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":2,"1_3":2,"1_4":5,"1_5":5,"1_6":6,"1_7":7,"1_8":7,"1_9":7,"1_10":7,"1_11":7,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_21":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_29":2,"1_30":5,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1},"2026-12-02|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"8_0":6,"8_1":6,"8_2":6,"8_3":6,"8_4":6,"8_5":6,"8_6":6,"8_7":6,"8_8":6,"8_9":6,"8_10":6,"8_11":6,"8_12":6,"8_13":6,"8_14":6,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_8":1,"9_9":1,"9_10":1,"9_11":1,"9_15":1,"9_16":1,"9_17":1,"9_18":1,"9_19":1,"9_22":1,"9_23":1,"9_24":2,"9_25":3,"9_26":3,"9_27":3,"10_14":1,"10_15":1,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_22":2,"10_23":2,"10_24":2,"10_25":1,"10_26":1,"10_27":1},"2026-12-03|1部":{"0_2":5,"0_3":5,"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_28":1,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-03|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_1":1,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":4,"7_25":4,"7_26":4,"7_27":4,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":4,"8_18":4,"8_19":4,"8_20":4,"8_21":4,"8_22":4,"8_23":4,"8_24":4,"8_25":4,"8_26":4,"8_27":4,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":1,"10_5":1,"10_6":1,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-04|1部":{"0_2":4,"0_3":4,"0_4":4,"0_5":4,"0_6":4,"0_7":4,"0_8":4,"0_9":4,"0_10":4,"0_11":4,"0_12":4,"0_13":4,"0_14":4,"0_15":4,"0_16":4,"0_17":4,"0_18":4,"0_19":4,"0_20":4,"0_21":4,"0_22":4,"0_23":4,"0_24":4,"0_25":4,"0_26":4,"0_27":4,"0_28":4,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":2,"1_3":2,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_19":1,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_29":1,"1_30":2,"1_31":2,"1_32":2,"1_33":2,"1_34":2,"1_35":2,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1},"2026-12-04|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":2,"1_3":2,"1_4":4,"1_5":4,"1_6":5,"1_7":5,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_12":1,"4_13":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-07|1部":{"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":6,"1_3":6,"1_4":4,"1_5":4,"1_6":4,"1_7":5,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_19":2,"1_20":2,"1_21":3,"1_22":7,"1_23":7,"1_24":7,"1_25":7,"1_26":7,"1_27":7,"1_28":2,"1_29":2,"1_30":7,"1_31":7,"1_32":6,"1_33":6,"1_34":6,"1_35":6,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-07|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":2,"1_3":2,"1_4":2,"1_5":2,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_16":3,"3_17":3,"3_18":3,"3_19":3,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":1,"10_19":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-08|1部":{"0_2":6,"0_3":6,"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":1,"1_3":1,"1_4":5,"1_5":5,"1_6":5,"1_7":5,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_19":2,"1_20":2,"1_21":2,"1_22":6,"1_23":6,"1_24":6,"1_25":6,"1_26":6,"1_27":6,"1_28":1,"1_29":1,"1_30":6,"1_31":6,"1_32":5,"1_33":5,"1_34":5,"1_35":5,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-08|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":3,"1_5":3,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":4,"3_15":4,"3_16":3,"3_17":3,"3_18":3,"3_19":3,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_12":1,"7_13":1,"7_14":1,"7_15":1,"7_16":1,"7_17":1,"7_18":1,"7_19":1,"7_20":1,"7_21":1,"7_22":1,"7_23":1,"7_24":1,"7_25":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":6,"8_23":6,"8_24":6,"8_25":6,"8_26":6,"8_27":6,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":2,"10_9":2,"10_10":1,"10_11":1,"10_12":2,"10_13":2,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-09|1部":{"0_2":7,"0_3":7,"0_4":7,"0_5":7,"0_6":7,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":4,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":4,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_4":1,"1_5":1,"1_6":2,"1_7":3,"1_8":3,"1_9":3,"1_10":3,"1_11":3,"1_12":3,"1_13":3,"1_14":3,"1_15":3,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":1,"1_29":3,"1_30":5,"1_31":4,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_19":1,"2_20":1,"2_21":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-09|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":2,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":4,"3_15":4,"3_16":3,"3_17":3,"3_18":3,"3_19":3,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"8_0":4,"8_1":4,"8_2":4,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_6":1,"9_7":1,"9_22":1,"9_23":1,"9_24":1,"9_25":1,"9_26":1,"9_27":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":2,"10_9":2,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":2,"10_19":2,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-10|1部":{"0_2":6,"0_3":6,"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_4":2,"1_5":2,"1_6":2,"1_7":2,"1_8":2,"1_9":2,"1_10":2,"1_11":2,"1_12":2,"1_13":2,"1_14":2,"1_15":2,"1_16":3,"1_17":3,"1_18":3,"1_22":2,"1_23":2,"1_24":2,"1_25":2,"1_26":2,"1_27":2,"1_28":1,"1_29":1,"1_30":1,"1_31":1,"1_32":1,"1_33":1,"1_34":1,"1_35":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-10|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":3,"3_23":3,"3_24":3,"3_25":3,"3_26":3,"3_27":3,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"9_4":1,"9_5":1,"9_15":1,"9_20":1,"9_21":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":2,"10_11":2,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":2,"10_17":2,"10_18":1,"10_19":1,"10_20":2,"10_21":2,"10_22":1,"10_23":1},"2026-12-11|1部":{"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":3,"1_3":3,"1_4":1,"1_5":1,"1_6":1,"1_7":2,"1_8":2,"1_9":2,"1_10":2,"1_11":2,"1_12":2,"1_13":2,"1_14":2,"1_15":2,"1_21":1,"1_22":1,"1_23":1,"1_24":1,"1_25":1,"1_26":1,"1_27":1,"2_10":1,"2_11":1,"2_29":1,"2_30":1},"2026-12-11|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"8_0":6,"8_1":6,"8_2":6,"8_3":6,"8_4":6,"8_5":6,"8_6":6,"8_7":6,"8_8":6,"8_9":6,"8_10":6,"8_11":6,"8_12":6,"8_13":6,"8_14":6,"8_15":6,"8_16":6,"8_17":6,"8_18":6,"8_19":6,"8_20":4,"8_21":4,"8_22":4,"8_23":4,"8_24":4,"8_25":4,"8_26":4,"8_27":4,"9_19":1,"9_20":3,"9_21":1,"9_22":2,"9_23":2,"9_24":2,"9_25":2,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":1,"10_15":1,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-14|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":4,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":5,"1_3":5,"1_4":4,"1_5":4,"1_6":4,"1_7":5,"1_8":6,"1_9":6,"1_10":6,"1_11":6,"1_12":6,"1_13":6,"1_14":6,"1_15":6,"1_16":2,"1_17":2,"1_18":2,"1_21":1,"1_22":6,"1_23":6,"1_24":6,"1_25":6,"1_26":6,"1_27":6,"1_28":3,"1_29":2,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_30":1,"2_31":1},"2026-12-14|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":2,"1_5":2,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_18":2,"3_19":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":2,"6_3":2,"6_4":2,"6_5":2,"6_6":2,"6_7":2,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-15|1部":{"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_2":4,"1_3":4,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":2,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_2":1,"2_3":1,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_29":1,"2_30":1},"2026-12-15|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":2,"1_5":2,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_18":2,"3_19":2,"3_22":2,"3_23":2,"3_24":2,"3_25":2,"3_26":2,"3_27":2,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_12":1,"4_13":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_12":1,"7_13":1,"7_16":1,"7_17":1,"7_18":1,"7_19":1,"7_20":1,"7_21":1,"7_22":1,"7_23":1,"7_24":1,"7_25":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_2":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-16|1部":{"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":6,"0_30":6,"0_31":6,"0_32":6,"0_33":6,"0_34":6,"0_35":6,"1_4":3,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_28":1,"1_29":2,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_29":1,"2_30":1,"2_31":1},"2026-12-16|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_18":2,"3_19":2,"3_22":2,"3_23":2,"3_24":2,"3_25":2,"3_26":2,"3_27":2,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-17|1部":{"0_2":6,"0_3":6,"0_4":6,"0_5":6,"0_6":6,"0_7":6,"0_8":6,"0_9":6,"0_10":6,"0_11":6,"0_12":6,"0_13":6,"0_14":6,"0_15":6,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_22":3,"1_23":3,"1_24":3,"1_25":3,"1_26":3,"1_27":3,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1},"2026-12-17|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":2,"1_5":2,"1_6":2,"1_7":2,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":4,"7_21":4,"7_22":4,"7_23":4,"7_24":4,"7_25":4,"7_26":4,"7_27":4,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":1,"10_15":1,"10_18":1,"10_19":1},"2026-12-18|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_16":4,"1_17":4,"1_18":4,"1_21":1,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_30":4,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1,"2_28":1,"2_29":1},"2026-12-18|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_23":2,"3_24":2,"3_25":2,"3_26":2,"3_27":2,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_14":1,"10_15":1,"10_20":1,"10_21":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-21|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":6,"0_20":6,"0_21":6,"0_22":6,"0_23":6,"0_24":6,"0_25":6,"0_26":6,"0_27":6,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":3,"1_3":3,"1_4":3,"1_5":3,"1_6":3,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_21":1,"1_22":3,"1_23":3,"1_24":3,"1_25":4,"1_26":4,"1_27":4,"1_29":1,"1_30":3,"1_31":3,"1_32":2,"1_33":2,"1_34":2,"1_35":2,"2_2":1,"2_3":1,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_29":1,"2_30":1,"2_31":1,"2_32":1,"2_33":1,"2_34":1,"2_35":1},"2026-12-21|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"3_14":2,"3_15":2,"3_16":2,"3_17":2,"3_18":2,"3_19":2,"3_22":4,"3_23":4,"3_24":4,"3_25":4,"3_26":4,"3_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_14":1,"6_15":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_20":1,"6_21":1,"6_22":1,"6_23":1,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_0":1,"10_1":1,"10_2":1,"10_3":1,"10_4":2,"10_5":2,"10_6":2,"10_7":2,"10_8":1,"10_9":1,"10_10":1,"10_11":1,"10_12":1,"10_13":1,"10_14":2,"10_15":2,"10_16":1,"10_18":1,"10_19":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-22|1部":{"0_2":5,"0_3":5,"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":1,"1_3":1,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":5,"1_9":5,"1_10":5,"1_11":5,"1_12":5,"1_13":5,"1_14":5,"1_15":5,"1_18":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_30":3,"1_31":4,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_2":1,"2_3":1,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_22":1,"2_23":1,"2_24":1,"2_25":1,"2_26":1,"2_27":1,"2_28":1,"2_30":1,"3_4":1,"3_5":1,"3_6":1,"3_7":1,"3_8":1,"3_9":1,"3_10":1,"3_11":1,"3_12":1,"3_13":1,"3_14":1,"3_15":1,"3_19":1,"3_20":1,"3_21":1,"3_22":1,"3_23":1,"3_24":1,"3_25":1,"3_26":1,"3_27":1,"3_29":1,"3_30":1,"3_31":1},"2026-12-22|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_2":1,"1_3":1,"1_4":3,"1_5":3,"1_6":3,"1_7":3,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"4_0":1,"4_1":1,"4_2":1,"4_3":1,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_12":1,"5_13":1,"5_14":1,"5_15":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"6_16":1,"6_17":1,"6_18":1,"6_19":1,"6_22":1,"6_23":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_4":1,"10_5":1,"10_6":1,"10_7":2,"10_14":1,"10_15":1,"10_16":1,"10_17":1,"10_18":1,"10_19":1,"10_22":2,"10_23":2,"10_24":2,"10_25":2,"10_26":2,"10_27":2},"2026-12-23|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":5,"1_3":5,"1_4":2,"1_5":2,"1_6":3,"1_7":3,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_16":4,"1_17":4,"1_18":4,"1_21":1,"1_22":4,"1_23":4,"1_24":4,"1_25":4,"1_26":4,"1_27":4,"1_29":3,"1_30":5,"1_31":4,"1_32":3,"1_33":3,"1_34":3,"1_35":3,"2_2":1,"2_3":1,"2_28":1},"2026-12-23|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_0":1,"1_1":1,"1_2":1,"1_3":1,"1_4":2,"1_5":2,"1_6":2,"1_7":2,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_12":1,"4_13":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"7_4":2,"7_5":2,"7_6":2,"7_7":2,"7_8":2,"7_9":2,"7_10":2,"7_11":2,"7_12":2,"7_13":2,"7_14":2,"7_15":2,"7_16":2,"7_17":2,"7_18":2,"7_19":2,"7_20":2,"7_21":2,"7_22":2,"7_23":2,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":5,"8_1":5,"8_2":5,"8_3":5,"8_4":5,"8_5":5,"8_6":5,"8_7":5,"8_8":5,"8_9":5,"8_10":5,"8_11":5,"8_12":5,"8_13":5,"8_14":5,"8_15":5,"8_16":5,"8_17":5,"8_18":5,"8_19":5,"8_20":5,"8_21":5,"8_22":5,"8_23":5,"8_24":5,"8_25":5,"8_26":5,"8_27":5,"10_2":1,"10_3":1,"10_4":1,"10_5":1,"10_6":1,"10_7":1,"10_14":1,"10_15":1,"10_22":1,"10_23":1,"10_24":1,"10_25":1,"10_26":1,"10_27":1},"2026-12-24|1部":{"0_4":5,"0_5":5,"0_6":5,"0_7":5,"0_8":5,"0_9":5,"0_10":5,"0_11":5,"0_12":5,"0_13":5,"0_14":5,"0_15":5,"0_16":5,"0_17":5,"0_18":5,"0_19":5,"0_20":5,"0_21":5,"0_22":5,"0_23":5,"0_24":5,"0_25":5,"0_26":5,"0_27":5,"0_28":5,"0_29":5,"0_30":5,"0_31":5,"0_32":5,"0_33":5,"0_34":5,"0_35":5,"1_2":5,"1_3":5,"1_4":4,"1_5":4,"1_6":4,"1_7":4,"1_8":4,"1_9":4,"1_10":4,"1_11":4,"1_12":4,"1_13":4,"1_14":4,"1_15":4,"1_22":5,"1_23":5,"1_24":5,"1_25":5,"1_26":5,"1_27":5,"1_29":2,"1_30":5,"1_31":5,"1_32":4,"1_33":4,"1_34":4,"1_35":4,"2_2":1,"2_3":1,"2_4":1,"2_5":1,"2_6":1,"2_7":1,"2_8":1,"2_9":1,"2_10":1,"2_11":1,"2_12":1,"2_13":1,"2_14":1,"2_15":1,"2_16":1,"2_17":1,"2_18":1},"2026-12-24|2部":{"0_8":8,"0_9":8,"0_10":8,"0_11":8,"0_12":8,"0_13":8,"0_14":8,"0_15":8,"0_16":8,"0_17":8,"0_18":8,"0_19":8,"1_4":3,"1_5":3,"1_6":3,"1_7":2,"2_0":4,"2_1":4,"2_2":4,"2_3":4,"2_4":4,"2_5":4,"2_6":4,"2_7":4,"2_20":4,"2_21":4,"2_22":4,"2_23":4,"2_24":4,"2_25":4,"2_26":4,"2_27":4,"4_4":1,"4_5":1,"4_6":1,"4_7":1,"4_8":1,"4_9":1,"4_10":1,"4_11":1,"4_14":1,"4_15":1,"4_16":1,"4_17":1,"4_18":1,"4_19":1,"4_20":1,"4_21":1,"4_22":1,"4_23":1,"4_24":1,"4_25":1,"4_26":1,"4_27":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_7":1,"5_8":1,"5_9":1,"5_10":1,"5_11":1,"5_16":1,"5_17":1,"5_18":1,"5_19":1,"5_20":1,"5_21":1,"5_22":1,"5_23":1,"5_24":1,"5_25":1,"5_26":1,"5_27":1,"6_0":1,"6_1":1,"6_2":1,"6_3":1,"6_4":1,"6_5":1,"6_6":1,"6_7":1,"6_8":1,"6_9":1,"6_10":1,"6_11":1,"7_4":1,"7_5":1,"7_6":1,"7_7":1,"7_8":1,"7_9":1,"7_10":1,"7_11":1,"7_12":1,"7_13":1,"7_14":1,"7_15":1,"7_16":1,"7_17":1,"7_22":1,"7_23":1,"7_24":2,"7_25":2,"7_26":2,"7_27":2,"8_0":5,"8_1":5,"8_2":5,"8_3":4,"8_4":4,"8_5":4,"8_6":4,"8_7":6,"8_8":6,"8_9":6,"8_10":6,"8_11":6,"8_12":3,"8_13":3,"8_14":6,"8_15":6,"8_16":6,"8_17":6,"8_18":6,"8_19":6,"8_22":6,"8_23":6,"8_24":6,"8_25":6,"8_26":6,"8_27":6,"10_4":1,"10_5":1,"10_6":1,"10_8":1,"10_9":1,"10_12":1,"10_13":1,"10_14":1,"10_15":1}},"sales":{"2026-08-31|1部":{"0":135000,"1":80230,"2":0},"2026-08-31|2部":{"0":0,"1":0,"2":0},"2026-09-01|1部":{"0":120000,"1":0,"2":0},"2026-09-01|2部":{"0":0,"1":0,"2":0},"2026-10-15|2部":{"0":0,"1":0,"2":0,"3":0},"2026-10-16|1部":{"0":0,"1":0,"2":0},"2026-10-15|1部":{"0":133767,"1":110450,"2":24420,"3":0,"4":0},"2026-10-11|2部":{"0":0,"1":0,"2":0,"3":0},"2026-10-10|2部":{"0":0,"1":0,"2":0,"3":0},"2026-10-22|2部":{"0":0,"1":0,"2":0,"3":0},"2026-10-26|1部":{"0":0,"1":0,"2":0,"3":0,"4":0},"2026-10-01|1部":{"0":124615,"1":62702,"2":0,"3":0,"4":0},"2026-10-02|1部":{"0":139320,"1":70689,"2":17057,"3":0,"4":0},"2026-10-05|1部":{"0":121424,"1":120123,"2":3367,"3":0,"4":0},"2026-10-06|1部":{"0":136686,"1":93906,"2":27982,"3":0,"4":0},"2026-10-07|1部":{"0":154187,"1":72071,"2":13457,"3":0,"4":0},"2026-10-08|1部":{"0":151326,"1":62062,"2":11979,"3":0,"4":0},"2026-10-09|1部":{"0":97648,"1":74192,"2":11285,"3":0,"4":0},"2026-10-13|1部":{"0":131190,"1":96774,"2":4514,"3":0,"4":0},"2026-10-14|1部":{"0":134509,"1":75404,"2":23384,"3":0,"4":0},"2026-10-30|2部":{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0},"2026-11-02|1部":{"0":134462,"1":73401,"2":10816,"3":0,"4":0},"2026-11-02|2部":{"0":124159,"1":3635,"2":60347,"3":0,"4":9164,"5":11913,"6":7797,"7":49644,"8":111071,"9":765,"10":16715},"2026-11-04|2部":{"0":130311,"1":0,"2":66515,"4":7803,"5":11934,"6":8920,"7":58600,"8":111024,"9":5406,"10":36232},"2026-11-04|1部":{"0":128208,"1":109926,"2":22264,"3":0,"4":0},"2026-11-05|1部":{"0":139808,"1":83122,"2":27259,"3":0,"4":0},"2026-11-05|2部":{"0":162554,"1":0,"2":60870,"4":9325,"5":12600,"6":10388,"7":32092,"8":111024,"9":1887,"10":8806},"2026-11-06|1部":{"0":127928,"1":79003,"2":11824,"3":0,"4":0},"2026-11-06|2部":{"0":125898,"1":0,"2":68685,"3":18720,"4":9030,"5":11698,"6":11571,"7":39710,"8":116128,"9":4080,"10":5805},"2026-11-09|1部":{"0":131784,"1":109642,"2":22389,"3":0,"4":0},"2026-11-09|2部":{"0":166158,"1":5682,"2":58560,"3":0,"4":7753,"5":12423,"6":12245,"7":22751,"8":115483,"9":15300,"10":0},"2026-11-10|1部":{"0":141869,"1":105193,"2":29157,"3":0,"4":0},"2026-11-10|2部":{"0":114396,"1":6706,"2":73890,"3":0,"4":9064,"5":9700,"6":9304,"7":35864,"8":113313,"9":4809,"10":16822},"2026-11-11|1部":{"0":124780,"1":95404,"2":20234,"3":0,"4":0},"2026-11-11|2部":{"0":101280,"1":5678,"2":64935,"3":0,"4":9374,"5":11958,"6":4167,"7":46398,"8":112776,"9":19569,"10":15522},"2026-11-12|1部":{"0":123360,"1":75339,"2":27078,"3":0,"4":0},"2026-11-12|2部":{"0":110598,"1":4910,"2":65154,"3":0,"4":7835,"5":11991,"6":2481,"7":22000,"8":112655,"9":3951,"10":30400},"2026-11-13|1部":{"0":140971,"1":73210,"2":13784,"3":0,"4":0},"2026-11-13|2部":{"0":106494,"1":6418,"2":69660,"3":0,"4":9372,"5":11903,"6":7858,"7":0,"8":119548,"9":10540,"10":17802},"2026-11-16|1部":{"0":130550,"1":110227,"2":22866,"3":0,"4":0},"2026-11-16|2部":{"0":107787,"1":4025,"2":81000,"3":0,"4":8992,"5":11141,"6":10756,"7":24952,"8":119141,"9":15351,"10":13906},"2026-11-17|1部":{"0":136492,"1":93099,"2":27871,"3":0,"4":0},"2026-11-17|2部":{"0":109332,"1":5358,"2":78240,"3":0,"4":9214,"5":11485,"6":7406,"7":0,"8":113672,"9":9535,"10":25539},"2026-11-18|1部":{"0":130792,"1":77033,"2":11232,"3":0,"4":0},"2026-11-18|2部":{"0":109858,"1":6690,"2":72780,"4":7730,"5":11396,"6":7588,"7":0,"8":113959,"9":11322,"10":28621},"2026-11-19|1部":{"0":154233,"1":56715,"2":13682,"3":0,"4":0},"2026-11-19|2部":{"0":110615,"1":7346,"2":75926,"4":8539,"5":12871,"6":2725,"7":14638,"8":130587,"9":8228,"10":32248},"2026-11-20|1部":{"0":156606,"1":54059,"2":16790,"3":0,"4":0},"2026-11-20|2部":{"0":112019,"1":6818,"2":63919,"4":9052,"5":12670,"6":10932,"7":29300,"8":130716,"9":765,"10":18261},"2026-11-24|2部":{"0":121607,"1":5256,"2":76902,"4":9136,"5":11372,"6":9789,"7":29300,"8":92865,"9":26707,"10":32534},"2026-11-25|1部":{"0":107979,"1":63373,"2":33966,"3":0,"4":0},"2026-11-25|2部":{"0":121568,"1":5246,"2":64079,"4":9216,"5":7213,"6":7162,"7":34340,"8":108335,"9":16320,"10":7004},"2026-11-26|1部":{"0":133440,"1":62953,"2":21528,"3":0,"4":0},"2026-11-26|2部":{"0":107097,"1":6604,"2":60009,"4":9164,"5":9225,"6":6126,"7":31108,"8":115125,"9":204,"10":24582},"2026-11-24|1部":{"0":120742,"1":68406,"2":28956,"3":13251,"4":0},"2026-11-27|1部":{"0":121304,"1":63229,"2":0,"3":13306,"4":0},"2026-11-27|2部":{"0":123044,"1":4856,"2":76200,"4":9639,"5":9542,"6":10375,"7":404,"8":111968,"9":6768,"10":37590},"2026-11-30|1部":{"0":79504,"1":125049,"2":17664,"3":0,"4":0},"2026-11-30|2部":{"0":142089,"1":9815,"2":53100,"4":7785,"5":10926,"6":10266,"7":0,"8":83484,"9":21541,"10":22963},"2026-12-01|1部":{"0":112560,"1":96971,"2":17723,"3":0,"4":0},"2026-12-01|2部":{"0":98729,"1":3923,"2":79650,"4":9136,"5":12460,"6":9684,"7":29896,"8":95220,"9":26154,"10":24759},"2026-12-02|1部":{"0":159652,"1":94980,"2":22700,"3":0,"4":0},"2026-12-02|2部":{"0":106392,"1":7186,"2":67510,"4":7767,"5":11651,"6":8273,"7":0,"8":126414,"9":10640,"10":10084},"2026-12-03|1部":{"0":142818,"1":63342,"2":23522,"3":0,"4":0},"2026-12-03|2部":{"0":102991,"1":6866,"2":67500,"4":9368,"5":10024,"6":5196,"7":42636,"8":117355,"9":0,"10":15016},"2026-12-04|1部":{"0":114831,"1":65828,"2":15808},"2026-12-04|2部":{"0":104805,"1":4073,"2":73125,"4":9036,"5":16658,"6":7834,"7":25912,"8":106824,"9":0,"10":23164},"2026-12-07|1部":{"0":126571,"1":117596,"2":33744,"3":0,"4":0},"2026-12-07|2部":{"0":110293,"1":6402,"2":70566,"4":7724,"5":12820,"6":6870,"7":42844,"8":120568,"9":0,"10":23496},"2026-12-08|1部":{"0":134686,"1":128422,"2":26027,"3":0,"4":0},"2026-12-08|2部":{"0":100377,"1":6210,"2":82527,"4":7631,"5":10840,"6":9314,"7":29300,"8":116359,"9":90,"10":31754},"2026-12-09|1部":{"0":138342,"1":72594,"2":22126,"3":0,"4":0},"2026-12-09|2部":{"0":103691,"1":7202,"2":77604,"4":8728,"5":14114,"6":4328,"7":0,"8":118406,"9":5658,"10":23125},"2026-12-10|1部":{"0":113656,"1":52336,"2":30267,"3":0,"4":0},"2026-12-10|2部":{"0":105132,"1":5432,"2":62163,"4":9072,"5":13619,"6":7120,"7":0,"8":113499,"9":3315,"10":14356},"2026-12-11|1部":{"0":131472,"1":26799,"2":3774,"3":0,"4":0},"2026-12-11|2部":{"0":106545,"1":6722,"2":65760,"4":9427,"5":14321,"6":3773,"7":17167,"8":125208,"9":6630,"10":13724},"2026-12-14|1部":{"0":112348,"1":99832,"2":20691,"3":0,"4":0},"2026-12-14|2部":{"0":102525,"1":5016,"2":77115,"4":9072,"5":12203,"6":6723,"7":36366,"8":113268,"9":0,"10":16047},"2026-12-15|1部":{"0":129513,"1":81479,"2":25111,"3":0,"4":0},"2026-12-15|2部":{"0":96073,"1":5406,"2":69135,"4":9666,"5":12636,"6":5933,"7":22000,"8":110483,"9":136,"10":22746},"2026-12-16|1部":{"0":129851,"1":83180,"2":16423,"3":0,"4":0},"2026-12-16|2部":{"0":100147,"1":6764,"2":68820,"4":9116,"5":11948,"6":6015,"7":0,"8":132486,"9":0,"10":25012},"2026-12-17|1部":{"0":155655,"1":69745,"2":22720,"3":0,"4":0},"2026-12-17|2部":{"0":101621,"1":5672,"2":54375,"4":7827,"5":10774,"6":9018,"7":50160,"8":114978,"9":0,"10":7616},"2026-12-18|1部":{"0":111097,"1":94860,"2":22874,"3":0,"4":0},"2026-12-18|2部":{"0":100025,"1":4153,"2":62880,"4":9570,"5":12246,"6":9331,"7":28990,"8":114594,"9":204,"10":20668},"2026-12-21|1部":{"0":126331,"1":66500,"2":25718,"3":0,"4":0},"2026-12-21|2部":{"0":106098,"1":4227,"2":77775,"4":9330,"5":14235,"6":7959,"7":0,"8":115809,"9":0,"10":27366},"2026-12-22|1部":{"0":140828,"1":85201,"2":29822,"3":10249,"4":0},"2026-12-22|2部":{"0":100050,"1":6418,"2":56250,"4":9132,"5":9860,"6":7672,"7":40128,"8":114084,"9":0,"10":19656},"2026-12-23|1部":{"0":119850,"1":87323,"2":3688,"3":0,"4":0},"2026-12-23|2部":{"0":102920,"1":5352,"2":50625,"4":9238,"5":10584,"6":6100,"7":28377,"8":125981,"9":0,"10":14149},"2026-12-24|1部":{"0":133133,"1":113022,"2":21183,"3":0,"4":0},"2026-12-24|2部":{"0":104680,"1":6450,"2":52500,"4":8866,"5":10456,"6":6741,"7":22000,"8":103689,"9":0,"10":7004}}};
+    if(personnelSyncReady && localStorage.getItem("pm_personnel_restore_20261225_v1")!=="done"){
+      try{
+        window.applyPersonnelRestoreSnapshot(PERSONNEL_RESTORE_1225);
+        await flushPersonnelPending();
+        await pushKey("pm_tasks_by_dept_v3");
+        await pushKey("pm_sales_v2");
+        localStorage.setItem("pm_personnel_restore_20261225_v1","done");
+      }catch(restoreError){console.error("12/25人員管理バックアップ統合復元エラー:",restoreError);}
+    }
     // クラウドにまだ存在しないキーだけを初回登録し、既存キーのクラウド値は上書きしない。
     await pushAll({onlyMissing:true,knownCloudKeys:cloudKeys});
     // 日計管理の費用マスタは、クラウド側に古い項目数のデータが残っていても
@@ -7568,7 +8125,7 @@ const NOTICE_KEY='seizo-dashboard-notices-v1';
 function loadNotices(){
   try{return JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]')}catch(e){return []}
 }
-function saveNotices(a){localStorage.setItem(NOTICE_KEY,JSON.stringify(a))}
+function saveNotices(a){const before=loadNotices();localStorage.setItem(NOTICE_KEY,JSON.stringify(a));if(typeof window.queueInformationNoticeSync==='function')window.queueInformationNoticeSync(before,a); }
 function activeNotices(){
   const today=new Date().toISOString().slice(0,10);
   return loadNotices().filter(x=>(!x.start||x.start<=today)&&(!x.end||x.end>=today));
@@ -7589,6 +8146,7 @@ function renderNotices(){
   void track.offsetWidth;
   track.style.animation='';
 }
+window.renderNotices=renderNotices;
 // ダッシュボードを開き直した場合も、保存済みの連絡事項を必ず表示・再生する
 function initNoticeTicker(){
   renderNotices();
@@ -7995,6 +8553,35 @@ window.tuftExportMonthlyPdf = async function(){
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`));w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},400);
  }catch(e){console.error('タフトPDF出力エラー',e);alert('PDF出力に失敗しました。\n'+(e?.message||e));}
  finally{if(btn){btn.disabled=false;btn.textContent='PDF出力';}}
@@ -8060,7 +8647,7 @@ function systemBackupRestore(file){
   reader.readAsText(file);
 }
 function openSmartphoneQR(){
-  const appUrl=window.location.origin+window.location.pathname;
+  const appUrl='https://onomanufacturing04.vercel.app/';
   const root=document.createElement('div');
   root.className='smartphone-qr-overlay';
   root.innerHTML='<div class="smartphone-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="smartphoneQRTitle">'+
@@ -9165,6 +9752,35 @@ tr{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`;
       const w=window.open('','_blank');if(!w)throw new Error('PDF出力画面が開けませんでした。ブラウザのポップアップブロックを解除してください。');w.document.open();w.document.write(applyProductionPdfTheme(html));w.document.close();
     }catch(e){alert(e.message||'PDF出力を開始できませんでした。');}
@@ -9240,6 +9856,35 @@ footer{font-size:8pt;color:#64748b;margin-top:4mm}@media print{button{display:no
   #home .dashboard-left-column .clock-card .dash-clock{
     font-size:clamp(20px,5.5vw,27px)!important;
   }
+}
+</style>
+
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
 }
 </style>
 
@@ -10139,6 +10784,35 @@ function exportProcessProductionPdf(process,opts={}){
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`;
  const w=window.open('','_blank');if(!w)throw Error('PDF出力画面が開けません。ブラウザのポップアップブロックを解除してください。');w.document.open();w.document.write(applyProductionPdfTheme(html));w.document.close();w.onload=()=>setTimeout(()=>w.print(),300);
  }catch(e){alert(e.message||'PDF出力に失敗しました。')}
@@ -10240,6 +10914,35 @@ html body section#production.page > div.head { display:none !important; visibili
 }
 </style>
 
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
 </body></html>`);w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},350)}
  window.openMonthlyTopics=openMonthlyTopics;
 })();
@@ -10312,7 +11015,39 @@ html body #manhours .mh-clean > .mh-top {
 }
 </style>
 
-</body></html>
+
+<style id="subtle-hologram-title-effect-20261228">
+/* メインタイトル：控えめなホログラム/HUD演出。既存レイアウトと文字を維持 */
+html body #home .dashboard-head-row>.head{
+  background:
+    radial-gradient(circle at 88% 48%, transparent 0 30px, rgba(107,190,255,.16) 31px 32px, transparent 33px 53px, rgba(107,190,255,.10) 54px 55px, transparent 56px 76px, rgba(107,190,255,.07) 77px 78px, transparent 79px),
+    radial-gradient(circle at 88% 48%, rgba(73,155,235,.13), transparent 23%),
+    repeating-linear-gradient(0deg, rgba(132,190,245,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 0 62%, rgba(75,145,220,.045) 62.1%, transparent 62.3% 100%),
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.98) 0%,rgba(16,32,59,.94) 58%,rgba(20,39,70,.91) 100%)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  text-shadow:0 0 18px rgba(83,174,255,.12)!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  text-shadow:0 0 10px rgba(92,175,255,.13)!important;
+}
+html body #home .dashboard-head-row>.head h1{position:relative;z-index:1}
+html body #home .dashboard-head-row>.head p{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ html body #home .dashboard-head-row>.head{animation:hudAmbientGlow 12s ease-in-out infinite alternate}
+ @keyframes hudAmbientGlow{0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0;filter:brightness(1)}100%{background-position:0 0,0 0,0 4px,2px 0,0 0,0 0;filter:brightness(1.035)}}
+}
+@media(max-width:600px){
+ html body #home .dashboard-head-row>.head{background-position:0 0,0 0,0 0,0 0,0 0,0 0!important}
+}
+</style>
+
+</body>
+
+
+</html>
 
 <script id="tuft-pdf-export-binding">
 (function(){function bind(){const b=document.getElementById('tuftPdfExportNew');if(b&&!b.dataset.bound){b.dataset.bound='1';b.addEventListener('click',()=>{if(typeof window.tuftExportMonthlyPdf==='function')window.tuftExportMonthlyPdf();});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();})();
@@ -10440,3 +11175,45 @@ html body #home #dashClock.dash-clock{
 }
 </style>
 
+
+<style id="navy-blended-main-title-20261228">
+/* メインタイトル：濃紺の背景に自然に溶け込むトーンへ */
+html body #home .dashboard-head-row>.head{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:118px!important;padding:22px 26px 20px!important;margin:0 0 22px!important;
+  border:0!important;border-radius:17px!important;
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(100,130,184,.13),transparent 42%),
+    linear-gradient(112deg,rgba(17,34,63,.96) 0%,rgba(16,32,59,.82) 58%,rgba(20,39,70,.76) 100%)!important;
+  box-shadow:0 8px 24px rgba(2,9,24,.10)!important;
+}
+html body #home .dashboard-head-row>.head:before{
+  color:rgba(220,232,250,.045)!important;right:16px!important;top:5px!important;
+  font-size:clamp(25px,5vw,58px)!important;letter-spacing:.075em!important;
+}
+html body #home .dashboard-head-row>.head:after{
+  color:rgba(190,207,232,.10)!important;right:20px!important;bottom:10px!important;
+}
+html body #home .dashboard-head-row>.head h1{
+  color:#F1F5FC!important;font-weight:850!important;letter-spacing:.035em!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.18)!important;
+}
+html body #home .dashboard-head-row>.head h1:after{
+  width:58px!important;height:4px!important;margin-top:11px!important;
+  background:linear-gradient(90deg,#E879A5 0%,#B78DBB 58%,rgba(183,141,187,.18) 100%)!important;
+  box-shadow:0 0 12px rgba(232,121,165,.16)!important;
+}
+html body #home .dashboard-head-row>.head p{
+  color:#A9BAD4!important;font-weight:650!important;letter-spacing:.17em!important;
+}
+@media(max-width:600px){
+  html body #home .dashboard-head-row>.head{
+    min-height:104px!important;padding:17px 15px 16px!important;
+    border-radius:13px!important;margin-bottom:0!important;
+  }
+  html body #home .dashboard-head-row>.head:before{right:8px!important;top:8px!important;font-size:clamp(18px,5.5vw,30px)!important}
+  html body #home .dashboard-head-row>.head:after{right:10px!important;bottom:8px!important;font-size:8px!important}
+  html body #home .dashboard-head-row>.head h1{font-size:clamp(20px,5.2vw,26px)!important;line-height:1.4!important}
+  html body #home .dashboard-head-row>.head p{font-size:9px!important;letter-spacing:.08em!important}
+}
+</style>
